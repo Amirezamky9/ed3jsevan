@@ -158,6 +158,11 @@ final class Database
             'spirulina' => [
                 'image' => ['src/assets/images/topdown_hot_spirulina_v4.webp', 'src/assets/images/topdown_hot_spirulina_v5.webp'],
             ],
+            'karak-tea' => [
+                'image' => ['src/assets/images/topdown_persian_tea_1795167621884.webp', 'src/assets/images/topdown_karak-tea_v1.webp'],
+                'frontImage' => ['src/assets/images/eyvan_masala_karak_1795166298324.webp', 'src/assets/images/eyvan_karak-tea_v1.webp'],
+                'cutoutImage' => ['src/assets/images/cutouts/persian_tea.webp', 'src/assets/images/cutouts/eyvan_karak-tea_v1.webp'],
+            ],
             'masala-chai' => [
                 'image' => ['src/assets/images/topdown_persian_tea_1795167621884.webp', 'src/assets/images/topdown_masala-chai_v1.webp'],
                 'frontImage' => ['src/assets/images/eyvan_persian_tea_baklava_1795166292600.webp', 'src/assets/images/eyvan_masala-chai_v1.webp'],
