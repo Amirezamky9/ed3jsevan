@@ -35,6 +35,7 @@ final class Database
         $this->seedIfEmpty($appDir);
         $this->migrateCafeInfoDefaults();
         $this->migrateItemAssetPaths();
+        $this->ensureBaklavaItem();
     }
 
     public function pdo(): \PDO
@@ -131,6 +132,54 @@ final class Database
             if ($changed) {
                 $this->setSnapshotJson($stateName, self::encode($state));
             }
+        }
+    }
+
+    /**
+     * Add the baklava snack to existing snapshots once (the seed only
+     * loads into an empty database). Price starts at 0; the owner sets
+     * the real price in the admin panel.
+     */
+    private function ensureBaklavaItem(): void
+    {
+        foreach (['draft', 'published'] as $stateName) {
+            $json = $this->getSnapshotJson($stateName);
+            if ($json === null) {
+                continue;
+            }
+            $state = self::decode($json);
+            if (!isset($state['items']) || !is_array($state['items'])) {
+                continue;
+            }
+            $exists = false;
+            foreach ($state['items'] as $item) {
+                if (($item['id'] ?? null) === 'baklava' || (($item['categoryId'] ?? null) === 'cat-d3a8c60cb86d1f5e' && ($item['name'] ?? null) === 'باقلوا')) {
+                    $exists = true;
+                    break;
+                }
+            }
+            if ($exists) {
+                continue;
+            }
+            $state['items'][] = [
+                'id' => 'baklava',
+                'categoryId' => 'cat-d3a8c60cb86d1f5e',
+                'name' => 'باقلوا',
+                'description' => 'باقلوای گردویی با لایه‌های ترد و شربت شیرین.',
+                'price' => 0,
+                'supportsSyrup' => false,
+                'supportsMilkTemp' => false,
+                'isHot' => false,
+                'image' => 'src/assets/images/topdown_baklava_v1.webp',
+                'frontImage' => 'src/assets/images/eyvan_baklava_v1.webp',
+                'plateAngle' => 0,
+                'backdropTone' => 'bronze',
+                'cutoutImage' => 'src/assets/images/cutouts/eyvan_baklava_v1.webp',
+                'vesselType' => 'cup',
+                'available' => true,
+                'sortOrder' => 3,
+            ];
+            $this->setSnapshotJson($stateName, self::encode($state));
         }
     }
 

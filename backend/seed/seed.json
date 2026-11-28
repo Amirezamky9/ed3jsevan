@@ -1316,6 +1316,24 @@
       "cutoutImage": "src/assets/images/cutouts/eyvan_chocolate_cheesecake_v7.webp",
       "plateAngle": -5,
       "sortOrder": 2
+    },
+    {
+      "id": "baklava",
+      "categoryId": "cat-d3a8c60cb86d1f5e",
+      "name": "باقلوا",
+      "description": "باقلوای گردویی با لایه‌های ترد و شربت شیرین.",
+      "price": 0,
+      "supportsSyrup": false,
+      "supportsMilkTemp": false,
+      "isHot": false,
+      "image": "src/assets/images/topdown_baklava_v1.webp",
+      "frontImage": "src/assets/images/eyvan_baklava_v1.webp",
+      "plateAngle": 0,
+      "backdropTone": "bronze",
+      "cutoutImage": "src/assets/images/cutouts/eyvan_baklava_v1.webp",
+      "vesselType": "cup",
+      "available": true,
+      "sortOrder": 3
     }
   ],
   "syrups": [

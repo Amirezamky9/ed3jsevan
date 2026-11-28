@@ -285,5 +285,9 @@
       <image:loc>https://eyvandining.ir/src/assets/images/eyvan_chocolate_cheesecake_v7.webp</image:loc>
       <image:title>چیزکیک شکلاتی</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_baklava_v1.webp</image:loc>
+      <image:title>باقلوا</image:title>
+    </image:image>
   </url>
 </urlset>
