@@ -91,7 +91,7 @@ const CUTOUT_DIMENSIONS: Record<string, { width: number; height: number }> = {
   'eyvan_peanut_butter_milkshake.webp': { width: 209, height: 540 },
   'eyvan_masala-chai_v1.webp': { width: 639, height: 540 },
   'eyvan_karak-tea_v1.webp': { width: 741, height: 540 },
-  'eyvan_baklava_v2.webp': { width: 987, height: 620 },
+  'eyvan_baklava_v3.webp': { width: 987, height: 610 },
   'eyvan_lotus_milkshake.webp': { width: 205, height: 540 },
   'green_mojito.webp': { width: 247, height: 540 },
   'eyvan_green_rush.webp': { width: 374, height: 540 },

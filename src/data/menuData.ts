@@ -333,7 +333,7 @@ const CUTOUT_IMG = {
   persianTea: 'src/assets/images/cutouts/persian_tea.webp',
   masalaChai: 'src/assets/images/cutouts/eyvan_masala-chai_v1.webp',
   karakTea: 'src/assets/images/cutouts/eyvan_karak-tea_v1.webp',
-  baklava: 'src/assets/images/cutouts/eyvan_baklava_v2.webp',
+  baklava: 'src/assets/images/cutouts/eyvan_baklava_v3.webp',
   mojito: 'src/assets/images/cutouts/mojito.webp',
   brazilianLemonade: 'src/assets/images/cutouts/brazilian-lemonade.webp',
   rokato: 'src/assets/images/cutouts/rokato.webp',

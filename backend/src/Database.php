@@ -174,7 +174,7 @@ final class Database
                 'frontImage' => 'src/assets/images/eyvan_baklava_v1.webp',
                 'plateAngle' => 0,
                 'backdropTone' => 'bronze',
-                'cutoutImage' => 'src/assets/images/cutouts/eyvan_baklava_v2.webp',
+                'cutoutImage' => 'src/assets/images/cutouts/eyvan_baklava_v3.webp',
                 'vesselType' => 'cup',
                 'available' => true,
                 'sortOrder' => 3,
@@ -208,7 +208,7 @@ final class Database
                 'image' => ['src/assets/images/topdown_hot_spirulina_v4.webp', 'src/assets/images/topdown_hot_spirulina_v5.webp'],
             ],
             'baklava' => [
-                'cutoutImage' => ['src/assets/images/cutouts/eyvan_baklava_v1.webp', 'src/assets/images/cutouts/eyvan_baklava_v2.webp'],
+                'cutoutImage' => ['src/assets/images/cutouts/eyvan_baklava_v2.webp', 'src/assets/images/cutouts/eyvan_baklava_v3.webp'],
             ],
             'karak-tea' => [
                 'image' => ['src/assets/images/topdown_persian_tea_1795167621884.webp', 'src/assets/images/topdown_karak-tea_v1.webp'],
