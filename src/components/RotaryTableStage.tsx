@@ -871,7 +871,11 @@ export const RotaryTableStage = memo(function RotaryTableStage({
             );
 
             const shadowLift =
-              item.categoryId === 'cat-d3a8c60cb86d1f5e' ? -62 : -44;
+              item.id === 'baklava'
+                ? -40
+                : item.categoryId === 'cat-d3a8c60cb86d1f5e'
+                  ? -62
+                  : -44;
             writeStyleNums(
               seatShadowRefs.current[i],
               'transform',
@@ -881,8 +885,14 @@ export const RotaryTableStage = memo(function RotaryTableStage({
             );
             // Snack cutouts include the plate's own photo shadow; the
             // UI grounding shadow doubled it into a detached oval.
+            // Baklava's cutout is shadow-free (rembg), so it keeps the
+            // UI shadow or the plate floats.
             const shadowOp =
-              item.categoryId === 'cat-d3a8c60cb86d1f5e' ? 0 : 1;
+              item.id === 'baklava'
+                ? 1
+                : item.categoryId === 'cat-d3a8c60cb86d1f5e'
+                  ? 0
+                  : 1;
             writeStyleNums(
               seatShadowRefs.current[i],
               'opacity',
@@ -1813,10 +1823,18 @@ export const RotaryTableStage = memo(function RotaryTableStage({
               getCutoutFootAspect(item.cutoutImage) ??
               (isCup ? 0.64 : 0.29);
             const baseFootW = baseHeight * footAspect;
-            const shadowBoxW = Math.round(baseFootW * (isPlate ? 1.15 : 1.9));
-            const shadowBoxH = Math.round(
-              Math.max(16, baseFootW * (isPlate ? 0.3 : 0.52)),
-            );
+            // Baklava's plate contact shadow spans the plate width;
+            // the foot-based box came out half as wide and detached.
+            const shadowBoxW =
+              item.id === 'baklava'
+                ? Math.round(baseHeight * plateAspect * 0.92)
+                : Math.round(baseFootW * (isPlate ? 1.15 : 1.9));
+            const shadowBoxH =
+              item.id === 'baklava'
+                ? Math.round(Math.max(14, baseHeight * plateAspect * 0.15))
+                : Math.round(
+                    Math.max(16, baseFootW * (isPlate ? 0.3 : 0.52)),
+                  );
             const causticTint = isCup
               ? null
               : getGlassCausticTint(item.cutoutImage);
