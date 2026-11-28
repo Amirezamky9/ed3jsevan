@@ -44,7 +44,6 @@ export interface UiStrings {
   viewHotCoffee: string;
   followLaunchInstagram: string;
   ofWord: string;
-  priceNoZeros: string;
   blend5050: string;
   arabica100: string;
   arabicaExclusive: string;
@@ -84,7 +83,6 @@ export interface UiStrings {
   // Simple Menu
   simpleMenuEyebrow: string;
   simpleMenuHeading: string;
-  simpleMenuSubPrefix: string;
   simpleSearchPlaceholder: string;
   allSections: string;
   allSectionsSubtitlePrefix: string;
@@ -116,7 +114,6 @@ export interface UiStrings {
   // Footer
   infoAndHours: string;
   contactAndStandard: string;
-  priceTomanNote: string;
 }
 
 export const UI_STRINGS: Record<Language, UiStrings> = {
@@ -162,7 +159,6 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
     viewHotCoffee: 'مشاهده بار قهوه گرم',
     followLaunchInstagram: 'اطلاع از رونمایی در اینستاگرام',
     ofWord: 'از',
-    priceNoZeros: 'قیمت بدون صفر',
     blend5050: '۵۰٪ عربیکا',
     arabica100: '۱۰۰٪ عربیکا',
     arabicaExclusive: 'سرو اختصاصی با ۱۰۰٪ عربیکا',
@@ -199,7 +195,6 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
     syrupAvailableTag: 'قابل افزودن سیروپ',
     simpleMenuEyebrow: 'منوی ساده و دسته‌بندی‌شده · کافه و رستوران ایوان',
     simpleMenuHeading: 'فهرست کامل نوشیدنی‌ها و بخش‌های منو',
-    simpleMenuSubPrefix: 'تمامی قیمت‌ها بدون صفر درج شده است',
     simpleSearchPlaceholder: 'جستجو در منو (لاته، موهیتو، چای کرک...)',
     allSections: 'همه بخش‌ها',
     allSectionsSubtitlePrefix: 'نمایش یکپارچه',
@@ -228,7 +223,6 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
     visitPage: 'مشاهده پیج',
     infoAndHours: 'اطلاعات و ساعات کاری',
     contactAndStandard: 'ارتباط و استاندارد سرو',
-    priceTomanNote: 'تمامی قیمت‌ها بدون صفرهای اضافه است.',
   },
   ar: {
     // Full target-language name here too ("فارسی", not the "فا" abbreviation).
@@ -271,7 +265,6 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
     viewHotCoffee: 'استعراض بار القهوة الساخنة',
     followLaunchInstagram: 'تابع الإطلاق على إنستغرام',
     ofWord: 'من',
-    priceNoZeros: 'السعر بدون أصفار',
     blend5050: '٥٠٪ أرابيكا',
     arabica100: '١٠٠٪ أرابيكا',
     arabicaExclusive: 'يُقدّم حصرياً بـ ١٠٠٪ أرابيكا',
@@ -308,7 +301,6 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
     syrupAvailableTag: 'قابل لإضافة السيروب',
     simpleMenuEyebrow: 'القائمة الكاملة المصنّفة · كافيه ومطعم إيوان',
     simpleMenuHeading: 'قائمة المشروبات والأقسام الكاملة',
-    simpleMenuSubPrefix: 'جميع الأسعار بدون أصفار إضافية',
     simpleSearchPlaceholder: 'ابحث في القائمة (لاتيه، موهيتو، كرك...)',
     allSections: 'جميع الأقسام',
     allSectionsSubtitlePrefix: 'عرض شامل لـ',
@@ -337,7 +329,6 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
     visitPage: 'زيارة الصفحة',
     infoAndHours: 'المعلومات وساعات العمل',
     contactAndStandard: 'التواصل ومعيار التقديم',
-    priceTomanNote: 'جميع الأسعار بدون الأصفار الإضافية.',
   },
 };
 

@@ -1123,9 +1123,6 @@ export default function App() {
                 {/* Live Bean Selector + Toman Price (No Trailing Zeros) */}
                 <div className="flex flex-wrap items-center justify-between gap-2.5 border-y border-[rgba(107,112,67,0.13)] py-2.5 lg:py-3">
                   <div>
-                    <span className="block text-[clamp(0.6875rem,2.4vw,0.75rem)] font-medium text-[#57534E] lg:text-[#F8F7F2]/70">
-                      {t.priceNoZeros}
-                    </span>
                     <CrossfadeText itemKey={`${lang}:${activeItem.id}`}>
                       <AnimatedContent
                         key={`${lang}:${activeItem.id}`}
@@ -1458,7 +1455,7 @@ export default function App() {
               {cafeInfo.tagline}
             </p>
             <p className="text-xs text-[#B5945B]">
-              {cafeInfo.paymentNote} · {t.priceTomanNote}
+              {cafeInfo.paymentNote}
             </p>
           </div>
 
