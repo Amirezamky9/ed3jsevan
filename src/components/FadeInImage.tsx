@@ -89,6 +89,7 @@ const CUTOUT_DIMENSIONS: Record<string, { width: number; height: number }> = {
   'eyvan_nutella_milkshake.webp': { width: 208, height: 540 },
   'eyvan_espresso_milkshake.webp': { width: 206, height: 540 },
   'eyvan_peanut_butter_milkshake.webp': { width: 209, height: 540 },
+  'eyvan_masala-chai_v1.webp': { width: 639, height: 540 },
   'eyvan_lotus_milkshake.webp': { width: 205, height: 540 },
   'green_mojito.webp': { width: 247, height: 540 },
   'eyvan_green_rush.webp': { width: 374, height: 540 },
@@ -208,6 +209,7 @@ export function getCutoutDimensions(
  */
 const CUTOUT_FOOT_ASPECT: Record<string, number> = {
   'eyvan_coco_paradise.webp': 0.317,
+  'eyvan_masala-chai_v1.webp': 0.411,
   'eyvan_red_mojito_v2.webp': 0.315,
   'eyvan_khiar_sekanjabin.webp': 0.363,
   'eyvan_bahar_narenj_v2.webp': 0.372,

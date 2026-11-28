@@ -158,6 +158,11 @@ final class Database
             'spirulina' => [
                 'image' => ['src/assets/images/topdown_hot_spirulina_v4.webp', 'src/assets/images/topdown_hot_spirulina_v5.webp'],
             ],
+            'masala-chai' => [
+                'image' => ['src/assets/images/topdown_persian_tea_1795167621884.webp', 'src/assets/images/topdown_masala-chai_v1.webp'],
+                'frontImage' => ['src/assets/images/eyvan_persian_tea_baklava_1795166292600.webp', 'src/assets/images/eyvan_masala-chai_v1.webp'],
+                'cutoutImage' => ['src/assets/images/cutouts/persian_tea.webp', 'src/assets/images/cutouts/eyvan_masala-chai_v1.webp'],
+            ],
             'espresso' => [
                 'image' => ['src/assets/images/topdown_espresso_1795167624349.webp', 'src/assets/images/topdown_espresso_v2.webp'],
                 'frontImage' => ['src/assets/images/eyvan_espresso_shot_1795166293523.webp', 'src/assets/images/eyvan_espresso_v2.webp'],
