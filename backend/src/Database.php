@@ -34,6 +34,7 @@ final class Database
         $this->createSchema();
         $this->seedIfEmpty($appDir);
         $this->migrateCafeInfoDefaults();
+        $this->migrateSeoDefaults();
         $this->migrateItemAssetPaths();
         $this->ensureBaklavaItem();
     }
@@ -98,6 +99,44 @@ final class Database
      * empty database, so existing installs need this one-time fill).
      * Values an admin actually edited are left untouched.
      */
+    private function migrateSeoDefaults(): void
+    {
+        $newTitle = 'کافه رستوران ایوان شاهرود | منوی دیجیتال کافه ایوان';
+        $newDesc = 'منوی دیجیتال کافه رستوران ایوان شاهرود؛ کافه ایوان شاهرود در میدان آزادی با قهوه تخصصی، ماچا بار، دمنوش‌های ایرانی، شربت‌های سنتی، شیک و ماکتل با عکس و قیمت به‌روز.';
+        $staleTitles = [
+            'ایوان | کافه و رستوران',
+            'کافه و رستوران ایوان | منوی دیجیتال',
+            'کافه و رستوران ایوان | منوی دیجیتال سه‌بعدی',
+        ];
+        $staleDescs = [
+            'منوی دیجیتال کافه و رستوران ایوان در شاهرود؛ قهوه تخصصی، ماچا بار، دمنوش‌های ایرانی، شربت‌های سنتی، شیک و ماکتل با عکس واقعی هر محصول و قیمت به‌روز.',
+            'منوی دیجیتال کافه و رستوران ایوان در شاهرود، میدان آزادی؛ قهوه تخصصی، ماچا بار، دمنوش‌های ایرانی، شربت‌های سنتی، شیک و ماکتل با عکس واقعی هر محصول و قیمت به‌روز.',
+            'فضای آرام، قهوه تخصصی با دو انتخاب دانه ۵۰٪ و ۱۰۰٪ عربیکا، دمنوش‌های ایرانی و به‌زودی آشپزخانه کامل ایوان',
+        ];
+        foreach (['draft', 'published'] as $stateName) {
+            $json = $this->getSnapshotJson($stateName);
+            if ($json === null) {
+                continue;
+            }
+            $state = self::decode($json);
+            if (!isset($state['seo']) || !is_array($state['seo'])) {
+                continue;
+            }
+            $changed = false;
+            if (in_array(trim((string)($state['seo']['title'] ?? '')), $staleTitles, true)) {
+                $state['seo']['title'] = $newTitle;
+                $changed = true;
+            }
+            if (in_array(trim((string)($state['seo']['description'] ?? '')), $staleDescs, true)) {
+                $state['seo']['description'] = $newDesc;
+                $changed = true;
+            }
+            if ($changed) {
+                $this->setSnapshotJson($stateName, self::encode($state));
+            }
+        }
+    }
+
     private function migrateCafeInfoDefaults(): void
     {
         $defaults = [
