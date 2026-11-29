@@ -107,6 +107,16 @@ function mapItem(raw: unknown): { item: MenuItem; sortOrder: number } | null {
       price: asOptionalNumber(raw.price),
       priceBlend50: asOptionalNumber(raw.priceBlend50),
       priceArabica100: asOptionalNumber(raw.priceArabica100),
+      beanLines: Array.isArray(raw.beanLines)
+        ? raw.beanLines.flatMap((l) =>
+            isRecord(l) &&
+            typeof l.id === 'string' &&
+            typeof l.label === 'string' &&
+            typeof l.price === 'number'
+              ? [{ id: l.id, label: l.label, price: l.price }]
+              : [],
+          )
+        : undefined,
       supportsSyrup: asOptionalBoolean(raw.supportsSyrup),
       supportsMilkTemp: asOptionalBoolean(raw.supportsMilkTemp),
       highlight: asOptionalString(raw.highlight),

@@ -73,11 +73,13 @@ export const DrinkCustomizeDrawer: React.FC<DrinkCustomizeDrawerProps> = ({
   if (!item) return null;
 
   const hasDualBean =
-    typeof item.priceBlend50 === 'number' &&
-    typeof item.priceArabica100 === 'number';
+    (typeof item.priceBlend50 === 'number' &&
+      typeof item.priceArabica100 === 'number') ||
+    (item.beanLines?.length ?? 0) > 0;
   const isArabicaOnly =
     typeof item.priceBlend50 !== 'number' &&
-    typeof item.priceArabica100 === 'number';
+    typeof item.priceArabica100 === 'number' &&
+    (item.beanLines?.length ?? 0) === 0;
   const effectiveBean = selectedBean ?? getDefaultBean(item);
   const activeSyrup = getSyrupById(syrupId);
   const unitPrice = calculateItemPrice(item, effectiveBean, syrupId);
@@ -198,6 +200,24 @@ export const DrinkCustomizeDrawer: React.FC<DrinkCustomizeDrawerProps> = ({
                       {formatPrice(item.priceArabica100!)}
                     </span>
                   </button>
+
+                  {(item.beanLines ?? []).map((line) => (
+                    <button
+                      key={line.id}
+                      type="button"
+                      onClick={() => onBeanChange(line.id)}
+                      className={`flex flex-col items-start rounded-[12px] border px-4 py-3 text-right transition-colors ${
+                        effectiveBean === line.id
+                          ? 'border-[#B5945B] bg-[#FFFFFF] text-[#2F321C]'
+                          : 'border-[rgba(107,112,67,0.1)] bg-[#FFFFFF] text-[#78716C] hover:border-[rgba(107,112,67,0.22)]'
+                      }`}
+                    >
+                      <span className="text-xs text-[#78716C]">{line.label}</span>
+                      <span className="tabular-fa mt-1 text-base font-medium text-[#6B7043]">
+                        {formatPrice(line.price)}
+                      </span>
+                    </button>
+                  ))}
                 </div>
               ) : (
                 <div className="flex items-center justify-between rounded-[12px] border border-[#B5945B]/45 bg-[#FFFFFF] px-4 py-3">

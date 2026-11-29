@@ -103,6 +103,7 @@ export interface NewItemInput {
   price?: number;
   priceBlend50?: number;
   priceArabica100?: number;
+  beanLines?: { id: string; label: string; price: number }[];
   supportsSyrup?: boolean;
   supportsMilkTemp?: boolean;
   highlight?: string;

@@ -33,6 +33,7 @@ interface FormState {
   price: number | undefined;
   priceBlend50: number | undefined;
   priceArabica100: number | undefined;
+  beanLines: { id: string; label: string; price: number | undefined }[];
   isHot: boolean;
   supportsSyrup: boolean;
   supportsMilkTemp: boolean;
@@ -69,6 +70,7 @@ function formFromItem(
     price: item?.price,
     priceBlend50: item?.priceBlend50,
     priceArabica100: item?.priceArabica100,
+    beanLines: (item?.beanLines ?? []).map((l) => ({ ...l })),
     isHot: item?.isHot ?? false,
     supportsSyrup: item?.supportsSyrup ?? false,
     supportsMilkTemp: item?.supportsMilkTemp ?? false,
@@ -193,6 +195,18 @@ export function ItemEditorView({ itemId }: { itemId: string }) {
           form.priceMode === 'dual' ? form.priceBlend50 : undefined,
         priceArabica100:
           form.priceMode === 'dual' ? form.priceArabica100 : undefined,
+        beanLines:
+          form.priceMode === 'dual'
+            ? form.beanLines
+                .filter(
+                  (l) => l.label.trim() !== '' && l.price !== undefined,
+                )
+                .map((l) => ({
+                  id: l.id,
+                  label: l.label.trim(),
+                  price: l.price as number,
+                }))
+            : undefined,
         supportsSyrup: form.supportsSyrup,
         supportsMilkTemp: form.supportsMilkTemp,
         highlight: form.highlight.trim() || undefined,
@@ -380,6 +394,75 @@ export function ItemEditorView({ itemId }: { itemId: string }) {
                   placeholder="۲۳۶"
                 />
               </Field>
+            </div>
+          )}
+          {form.priceMode === 'dual' && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium">لاین‌های اختصاصی قهوه</span>
+                <button
+                  type="button"
+                  className="text-xs font-medium text-[#6B7043]"
+                  onClick={() =>
+                    set('beanLines', [
+                      ...form.beanLines,
+                      {
+                        id: `line-${Date.now()}`,
+                        label: '',
+                        price: undefined,
+                      },
+                    ])
+                  }
+                >
+                  + افزودن لاین
+                </button>
+              </div>
+              {form.beanLines.map((line, idx) => (
+                <div key={line.id} className="flex items-end gap-2">
+                  <Field label="نام لاین" className="flex-1">
+                    <input
+                      className="w-full rounded-[10px] border border-[rgba(107,112,67,0.18)] bg-white px-3 py-2 text-sm"
+                      value={line.label}
+                      placeholder="مثلاً لاین ویژه ایوان"
+                      onChange={(e) =>
+                        set(
+                          'beanLines',
+                          form.beanLines.map((l, i) =>
+                            i === idx ? { ...l, label: e.target.value } : l,
+                          ),
+                        )
+                      }
+                    />
+                  </Field>
+                  <Field label="قیمت" className="w-28">
+                    <PriceInput
+                      value={line.price}
+                      onChange={(value) =>
+                        set(
+                          'beanLines',
+                          form.beanLines.map((l, i) =>
+                            i === idx ? { ...l, price: value } : l,
+                          ),
+                        )
+                      }
+                      placeholder="۳۵۰"
+                    />
+                  </Field>
+                  <button
+                    type="button"
+                    aria-label="حذف لاین"
+                    className="pb-2 text-sm text-red-600"
+                    onClick={() =>
+                      set(
+                        'beanLines',
+                        form.beanLines.filter((_, i) => i !== idx),
+                      )
+                    }
+                  >
+                    حذف
+                  </button>
+                </div>
+              ))}
             </div>
           )}
         </CardContent>

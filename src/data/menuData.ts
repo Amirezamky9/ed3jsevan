@@ -12,7 +12,13 @@ export type CategoryId =
   | 'appetizers'
   | 'main-course';
 
-export type BeanType = 'blend50' | 'arabica100';
+export type BeanType = 'blend50' | 'arabica100' | (string & {});
+
+export interface BeanLine {
+  id: string;
+  label: string;
+  price: number;
+}
 
 export type BackdropTone =
   | 'navy'
@@ -41,6 +47,8 @@ export interface MenuItem {
   priceBlend50?: number;
   /** 100% Arabica price in Toman without trailing zeros */
   priceArabica100?: number;
+  /** Owner-defined extra coffee bean lines with their own prices */
+  beanLines?: BeanLine[];
   /** Single fixed price for non-bean items in Toman without trailing zeros */
   price?: number;
   /** Allow syrup customization (Hot Bar + Coffee items) */

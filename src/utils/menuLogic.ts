@@ -50,7 +50,7 @@ export function getDefaultBean(item: MenuItem): BeanType | undefined {
   if (typeof item.priceArabica100 === 'number') {
     return 'arabica100';
   }
-  return undefined;
+  return item.beanLines?.[0]?.id;
 }
 
 /**
@@ -64,7 +64,10 @@ export function calculateItemPrice(
 ): number {
   let base = 0;
 
-  if (bean === 'arabica100' && typeof item.priceArabica100 === 'number') {
+  const line = bean ? item.beanLines?.find((l) => l.id === bean) : undefined;
+  if (line) {
+    base = line.price;
+  } else if (bean === 'arabica100' && typeof item.priceArabica100 === 'number') {
     base = item.priceArabica100;
   } else if (bean === 'blend50' && typeof item.priceBlend50 === 'number') {
     base = item.priceBlend50;

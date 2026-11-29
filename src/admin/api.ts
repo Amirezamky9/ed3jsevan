@@ -166,6 +166,7 @@ export class MockAdminApi implements AdminApi {
       price: input.price,
       priceBlend50: input.priceBlend50,
       priceArabica100: input.priceArabica100,
+      beanLines: input.beanLines,
       supportsSyrup: input.supportsSyrup ?? false,
       supportsMilkTemp: input.supportsMilkTemp ?? false,
       highlight: input.highlight,

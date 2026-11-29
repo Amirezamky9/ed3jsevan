@@ -115,7 +115,7 @@ final class MenuStore
             'name' => $input['name'],
             'description' => $input['description'] ?? '',
         ];
-        foreach (['price', 'priceBlend50', 'priceArabica100', 'highlight'] as $optional) {
+        foreach (['price', 'priceBlend50', 'priceArabica100', 'highlight', 'beanLines'] as $optional) {
             if (array_key_exists($optional, $input) && $input[$optional] !== null) {
                 $item[$optional] = $input[$optional];
             }

@@ -708,12 +708,14 @@ export default function App() {
 
   const hasDualBean =
     activeItem &&
-    typeof activeItem.priceBlend50 === 'number' &&
-    typeof activeItem.priceArabica100 === 'number';
+    ((typeof activeItem.priceBlend50 === 'number' &&
+      typeof activeItem.priceArabica100 === 'number') ||
+      (activeItem.beanLines?.length ?? 0) > 0);
   const isArabicaOnly =
     activeItem &&
     typeof activeItem.priceBlend50 !== 'number' &&
-    typeof activeItem.priceArabica100 === 'number';
+    typeof activeItem.priceArabica100 === 'number' &&
+    (activeItem.beanLines?.length ?? 0) === 0;
 
   const drawerCategoryName = useMemo(() => {
     if (!drawerItem) return activeCategory.name;
@@ -1172,6 +1174,22 @@ export default function App() {
                       >
                         {t.arabica100}
                       </button>
+                      {(activeItem.beanLines ?? []).map((line) => (
+                        <button
+                          key={line.id}
+                          type="button"
+                          onClick={() =>
+                            handleSetBeanForItem(activeItem.id, line.id)
+                          }
+                          className={`rounded-[7px] px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors lg:px-3 ${
+                            activeBean === line.id
+                              ? 'bg-[#6B7043] text-[#F8F7F2]'
+                              : 'text-[#57534E] hover:text-[#2F321C]'
+                          }`}
+                        >
+                          {line.label}
+                        </button>
+                      ))}
                     </div>
                   ) : isArabicaOnly ? (
                     <span className="text-xs font-medium text-[#6B7043] lg:text-[#B5945B]">
