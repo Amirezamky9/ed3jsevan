@@ -35,6 +35,7 @@ final class Database
         $this->seedIfEmpty($appDir);
         $this->migrateCafeInfoDefaults();
         $this->migrateSeoDefaults();
+        $this->migrateBlend50Defaults();
         $this->migrateItemAssetPaths();
         $this->ensureBaklavaItem();
     }
@@ -99,6 +100,31 @@ final class Database
      * empty database, so existing installs need this one-time fill).
      * Values an admin actually edited are left untouched.
      */
+    private function migrateBlend50Defaults(): void
+    {
+        // Owner-set 50% arabica price for آیس لاته ایوان; fills only when missing.
+        foreach (['draft', 'published'] as $stateName) {
+            $json = $this->getSnapshotJson($stateName);
+            if ($json === null) {
+                continue;
+            }
+            $state = self::decode($json);
+            if (!isset($state['items']) || !is_array($state['items'])) {
+                continue;
+            }
+            $changed = false;
+            foreach ($state['items'] as $idx => $item) {
+                if (($item['id'] ?? '') === 'eyvan-iced-latte' && empty($item['priceBlend50'])) {
+                    $state['items'][$idx]['priceBlend50'] = 308;
+                    $changed = true;
+                }
+            }
+            if ($changed) {
+                $this->setSnapshotJson($stateName, self::encode($state));
+            }
+        }
+    }
+
     private function migrateSeoDefaults(): void
     {
         $newTitle = 'کافه رستوران ایوان شاهرود | منوی دیجیتال کافه ایوان';

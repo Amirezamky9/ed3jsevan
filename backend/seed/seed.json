@@ -603,7 +603,8 @@
       "cutoutImage": "src/assets/images/cutouts/eyvan_eyvan_iced_latte.webp",
       "vesselType": "tall",
       "available": true,
-      "sortOrder": 7
+      "sortOrder": 7,
+      "priceBlend50": 308
     },
     {
       "id": "iced-date-latte",
