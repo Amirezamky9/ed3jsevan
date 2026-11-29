@@ -264,7 +264,7 @@ function CrossfadeText({
           transition: `opacity ${CROSSFADE_IN_MS}ms ease-out`,
         }}
       >
-        {incoming.node}
+        {incoming.key === itemKey ? children : incoming.node}
       </div>
     </div>
   );
