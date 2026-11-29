@@ -114,7 +114,7 @@ final class Database
             }
             $changed = false;
             foreach ($state['items'] as $idx => $item) {
-                if (($item['id'] ?? '') === 'eyvan-iced-latte' && empty($item['priceBlend50'])) {
+                if (in_array($item['id'] ?? '', ['eyvan-iced-latte', 'iced-date-latte'], true) && empty($item['priceBlend50'])) {
                     $state['items'][$idx]['priceBlend50'] = 308;
                     $changed = true;
                 }
