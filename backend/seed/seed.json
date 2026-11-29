@@ -622,7 +622,8 @@
       "cutoutImage": "src/assets/images/cutouts/eyvan_iced_date_latte.webp",
       "vesselType": "tall",
       "available": true,
-      "sortOrder": 8
+      "sortOrder": 8,
+      "priceBlend50": 308
     },
     {
       "id": "affogato",
