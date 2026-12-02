@@ -46,6 +46,8 @@
     Header set Cache-Control "no-store"
   </FilesMatch>
   Header set X-Content-Type-Options "nosniff"
-  # HSTS — enable only after confirming HTTPS works end-to-end:
-  # Header set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>

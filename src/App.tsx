@@ -839,6 +839,7 @@ export default function App() {
           paints deep olive tones above the gradient (one per category),
           and the pattern overlay above it keeps the motif visible. */}
       <main className="relative h-[100svh] min-h-[37.5rem] w-full overflow-hidden bg-linear-to-br from-[#6B7043] via-[#5B6037] to-[#2F321C]">
+        <h1 className="sr-only">کافه رستوران ایوان شاهرود</h1>
         <BackdropToneLayer hex={backdropHex} />
         <div
           aria-hidden="true"
@@ -998,9 +999,9 @@ export default function App() {
                   </div>
                 </div>
 
-                <h1 className="text-[clamp(1.5rem,6vw,2.875rem)] font-semibold leading-tight text-[#2F321C] lg:text-[#F8F7F2]">
+                <h2 className="text-[clamp(1.5rem,6vw,2.875rem)] font-semibold leading-tight text-[#2F321C] lg:text-[#F8F7F2]">
                   {activeCategory.name}
-                </h1>
+                </h2>
 
                 <p className="text-[clamp(0.875rem,2.5vw,0.9375rem)] leading-6 text-[#2F321C]/85 lg:text-[#F8F7F2]/90 lg:leading-7">
                   {activeCategory.comingSoonDescription}
@@ -1094,9 +1095,9 @@ export default function App() {
                     initialOpacity={0.5}
                     delay={0}
                   >
-                    <h1 className="text-[clamp(1.5rem,6vw,2.875rem)] font-semibold leading-[1.2] text-[#2F321C] lg:text-[#F8F7F2]">
+                    <h2 className="text-[clamp(1.5rem,6vw,2.875rem)] font-semibold leading-[1.2] text-[#2F321C] lg:text-[#F8F7F2]">
                       {activeItem.name}
-                    </h1>
+                    </h2>
                   </AnimatedContent>
                 </CrossfadeText>
 
@@ -1472,6 +1473,11 @@ export default function App() {
             <p className="max-w-sm text-[13px] leading-7 text-[#F8F7F2]/90">
               {cafeInfo.tagline}
             </p>
+            {lang === 'fa' && (
+              <p className="max-w-sm text-[13px] leading-7 text-[#F8F7F2]/90">
+                کافه رستوران ایوان شاهرود در {cafeInfo.addressStatus} با قهوه تخصصی، ماچا بار، دمنوش‌های ایرانی، شربت‌های سنتی، شیک و ماکتل؛ ساعات کاری: {cafeInfo.hours}.
+              </p>
+            )}
             <p className="text-xs text-[#B5945B]">
               {cafeInfo.paymentNote}
             </p>
