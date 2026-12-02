@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://eyvandining.ir/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_espresso_shot_1795166293523.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_espresso_v2.webp</image:loc>
       <image:title>اسپرسو</image:title>
     </image:image>
     <image:image>
@@ -46,35 +46,35 @@
       <image:title>لاته هویج</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_hot-chocolate.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_hot-chocolate_v2.webp</image:loc>
       <image:title>هات چاکلت</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_white-hot-chocolate.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_white-hot-chocolate_v2.webp</image:loc>
       <image:title>وایت چاکلت</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_hot-lotus.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_hot-lotus_v2.webp</image:loc>
       <image:title>هات لوتوس</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_hot-nutella.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_hot-nutella_v2.webp</image:loc>
       <image:title>هات نوتلا</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_hot-almond.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_hot-almond_v2.webp</image:loc>
       <image:title>هات بادام</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_carrot-milk.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_carrot-milk_v2.webp</image:loc>
       <image:title>شیرهویج</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_persian_tea_baklava_1795166292600.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_masala-chai_v1.webp</image:loc>
       <image:title>ماسالا</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_masala_karak_1795166298324.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_karak-tea_v1.webp</image:loc>
       <image:title>چای کرک</image:title>
     </image:image>
     <image:image>
@@ -174,7 +174,7 @@
       <image:title>بهارنارنج</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_khiar_sekanjabin_v3.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_khiar_sekanjabin_v4.webp</image:loc>
       <image:title>خیارسکنجبین</image:title>
     </image:image>
     <image:image>
@@ -214,7 +214,7 @@
       <image:title>آیس اسپیریولینا انار</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_chocolate-milkshake.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_chocolate-milkshake_v2.webp</image:loc>
       <image:title>شیک شکلات</image:title>
     </image:image>
     <image:image>
@@ -274,7 +274,7 @@
       <image:title>گرین راش</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_croissant_v6.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_croissant_v3.webp</image:loc>
       <image:title>کروسان</image:title>
     </image:image>
     <image:image>
@@ -282,7 +282,7 @@
       <image:title>چاکلت تویست</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_chocolate_cheesecake_v7.webp</image:loc>
+      <image:loc>https://eyvandining.ir/src/assets/images/eyvan_chocolate_cheesecake_v4.webp</image:loc>
       <image:title>چیزکیک شکلاتی</image:title>
     </image:image>
     <image:image>
