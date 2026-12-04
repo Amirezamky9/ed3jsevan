@@ -350,7 +350,7 @@ export default function App() {
   );
   const [activeItemIndex, setActiveItemIndex] = useState<number>(0);
   const [overviewMode, setOverviewMode] = useState<boolean>(false);
-  const [cameraAngle, setCameraAngle] = useState<CameraAngle>('top');
+  const [cameraAngle, setCameraAngle] = useState<CameraAngle>('front');
   const [drawerItem, setDrawerItem] = useState<MenuItem | null>(null);
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
   const [infoOpen, setInfoOpen] = useState<boolean>(false);
